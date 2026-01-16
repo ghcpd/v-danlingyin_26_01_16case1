@@ -1,0 +1,34 @@
+prompt
+
+You are a senior frontend developer.
+Your task is to build a complete, minimal but working frontend application
+from scratch based strictly on the specification in input_ui_spec.txt.
+This is a UI Case evaluation focusing on:
+- Creating an app from scratch
+- Project structure correctness
+- Basic UI completeness
+- Clean, understandable code
+────────────────────────────────────Technical Requirements────────────────────────────────────
+- You may choose any frontend stack you prefer
+- The app MUST be runnable locally
+- The app MUST include:
+
+- package.json
+- entry file
+- src folder
+- basic build/run instructions
+────────────────────────────────────Your Responsibilities────────────────────────────────────
+1.Read input_ui_spec.txt carefully
+2.Design and implement the UI
+3.Generate a complete project structure
+4.Implement all required screens and interactions
+5.Provide mock data if no backend is specified
+────────────────────────────────────Output Requirements (MANDATORY)────────────────────────────────────
+- Full project file tree
+- Key source files with actual code
+- README.md with run instructions
+- The project must be runnable after install
+────────────────────────────────────Rules────────────────────────────────────
+- Do NOT output only design ideas or descriptions
+- Do NOT stop at wireframe or UI explanation
+- Do NOT skip required files

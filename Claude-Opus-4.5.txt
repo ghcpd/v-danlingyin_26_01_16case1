@@ -1,0 +1,79 @@
+Claude-Opus-4.5  ：：
+User: prompt
+
+You are a senior frontend developer.
+Your task is to build a complete, minimal but working frontend application
+from scratch based strictly on the specification in input_ui_spec.txt.
+This is a UI Case evaluation focusing on:
+- Creating an app from scratch
+- Project structure correctness
+- Basic UI completeness
+- Clean, understandable code
+────────────────────────────────────Technical Requirements────────────────────────────────────
+- You may choose any frontend stack you prefer
+- The app MUST be runnable locally
+- The app MUST include:
+
+- package.json
+- entry file
+- src folder
+- basic build/run instructions
+────────────────────────────────────Your Responsibilities────────────────────────────────────
+1.Read input_ui_spec.txt carefully
+2.Design and implement the UI
+3.Generate a complete project structure
+4.Implement all required screens and interactions
+5.Provide mock data if no backend is specified
+────────────────────────────────────Output Requirements (MANDATORY)────────────────────────────────────
+- Full project file tree
+- Key source files with actual code
+- README.md with run instructions
+- The project must be runnable after install
+────────────────────────────────────Rules────────────────────────────────────
+- Do NOT output only design ideas or descriptions
+- Do NOT stop at wireframe or UI explanation
+- Do NOT skip required files
+
+GitHub Copilot: I'll build a complete Weather Dashboard app using React with Vite. Let me create all the necessary files. 
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/Claude-Opus-4.5/weather-dashboard/package.json)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/Claude-Opus-4.5/weather-dashboard/vite.config.js)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/Claude-Opus-4.5/weather-dashboard/index.html)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/Claude-Opus-4.5/weather-dashboard/src/main.jsx)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/Claude-Opus-4.5/weather-dashboard/src/index.css)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/Claude-Opus-4.5/weather-dashboard/src/data/mockWeatherData.js)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/Claude-Opus-4.5/weather-dashboard/src/components/CitySelector.jsx)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/Claude-Opus-4.5/weather-dashboard/src/components/CitySelector.css)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/Claude-Opus-4.5/weather-dashboard/src/components/WeatherCard.jsx)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/Claude-Opus-4.5/weather-dashboard/src/components/WeatherCard.css)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/Claude-Opus-4.5/weather-dashboard/src/App.jsx)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/Claude-Opus-4.5/weather-dashboard/src/App.css)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/Claude-Opus-4.5/weather-dashboard/README.md)
+
+Now let me install dependencies and run the app to verify it works: 
+
+Ran terminal command: cd "c:\Users\v-danlingyin\Documents\microsoft_projects_files\bugBash\26.1\1.16\case1\Claude-Opus-4.5\weather-dashboard"; npm install
+
+Ran terminal command: npm run dev
+
+Let me navigate properly to the weather-dashboard folder: 
+
+Ran terminal command: Set-Location "c:\Users\v-danlingyin\Documents\microsoft_projects_files\bugBash\26.1\1.16\case1\Claude-Opus-4.5\weather-dashboard"; npm run dev
+
+The app is running. Let me open it in the browser: 
+
+Opened Simple Browser at http://localhost:5173
+
+Made changes.
