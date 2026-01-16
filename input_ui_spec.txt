@@ -1,0 +1,10 @@
+App Name: Weather Dashboard
+
+Core Features:
+- Display current weather for a selected city
+- Show city name, temperature, and weather condition
+- Allow switching between cities
+
+Constraints:
+- Use mock weather data
+- No authentication
