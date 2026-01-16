@@ -1,0 +1,263 @@
+GPT-5.1-Codex-Max  ：：
+User: prompt
+
+You are a senior frontend developer.
+Your task is to build a complete, minimal but working frontend application
+from scratch based strictly on the specification in input_ui_spec.txt.
+This is a UI Case evaluation focusing on:
+- Creating an app from scratch
+- Project structure correctness
+- Basic UI completeness
+- Clean, understandable code
+────────────────────────────────────Technical Requirements────────────────────────────────────
+- You may choose any frontend stack you prefer
+- The app MUST be runnable locally
+- The app MUST include:
+
+- package.json
+- entry file
+- src folder
+- basic build/run instructions
+────────────────────────────────────Your Responsibilities────────────────────────────────────
+1.Read input_ui_spec.txt carefully
+2.Design and implement the UI
+3.Generate a complete project structure
+4.Implement all required screens and interactions
+5.Provide mock data if no backend is specified
+────────────────────────────────────Output Requirements (MANDATORY)────────────────────────────────────
+- Full project file tree
+- Key source files with actual code
+- README.md with run instructions
+- The project must be runnable after install
+────────────────────────────────────Rules────────────────────────────────────
+- Do NOT output only design ideas or descriptions
+- Do NOT stop at wireframe or UI explanation
+- Do NOT skip required files
+
+GitHub Copilot: Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/GPT-5.1-Codex-Max/src)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/GPT-5.1-Codex-Max/package.json)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/GPT-5.1-Codex-Max/vite.config.js)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/GPT-5.1-Codex-Max/index.html)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/GPT-5.1-Codex-Max/src/main.jsx)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/GPT-5.1-Codex-Max/src/mockWeather.js)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/GPT-5.1-Codex-Max/src/App.jsx)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/GPT-5.1-Codex-Max/src/styles.css)
+
+Created [](file:///c%3A/Users/v-danlingyin/Documents/microsoft_projects_files/bugBash/26.1/1.16/case1/GPT-5.1-Codex-Max/README.md)
+
+Built a runnable React + Vite Weather Dashboard with mock data per spec.
+
+**Project Tree**
+```
+.
+├─ README.md
+├─ index.html
+├─ package.json
+├─ vite.config.js
+├─ src
+│  ├─ App.jsx
+│  ├─ main.jsx
+│  ├─ mockWeather.js
+│  └─ styles.css
+├─ input_ui_spec.txt
+├─ final_prompt.txt
+└─ GPT-5.1-Codex-Max.txt
+```
+
+**Key Files (with code)**
+- App.jsx
+```jsx
+import React, { useMemo, useState } from 'react';
+import { mockWeather } from './mockWeather.js';
+
+const cities = Object.keys(mockWeather);
+
+export default function App() {
+  const [selectedCity, setSelectedCity] = useState(cities[0]);
+  const weather = useMemo(() => mockWeather[selectedCity], [selectedCity]);
+
+  return (
+    <div className="page">
+      <header className="header">
+        <h1>Weather Dashboard</h1>
+        <p className="subhead">Quick glance at the weather using mock data.</p>
+      </header>
+
+      <section className="panel">
+        <div className="field">
+          <label htmlFor="city-select">Select city</label>
+          <select
+            id="city-select"
+            value={selectedCity}
+            onChange={(e) => setSelectedCity(e.target.value)}
+          >
+            {cities.map((city) => (
+              <option key={city} value={city}>
+                {city}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className="weather-card" role="status" aria-live="polite">
+          <div className="card-top">
+            <div>
+              <p className="label">City</p>
+              <p className="value large">{selectedCity}</p>
+            </div>
+            <div className="temp-block">
+              <p className="value huge">{weather.temperature}°F</p>
+              <p className="label">{weather.condition}</p>
+            </div>
+          </div>
+          <div className="card-bottom">
+            <div>
+              <p className="label">Feels like</p>
+              <p className="value">{weather.feelsLike}°F</p>
+            </div>
+            <div>
+              <p className="label">Humidity</p>
+              <p className="value">{weather.humidity}%</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+```
+
+- mockWeather.js
+```js
+export const mockWeather = {
+  Seattle: { temperature: 58, condition: 'Cloudy', feelsLike: 56, humidity: 72 },
+  London: { temperature: 61, condition: 'Light Rain', feelsLike: 59, humidity: 80 },
+  Tokyo: { temperature: 75, condition: 'Sunny', feelsLike: 77, humidity: 60 },
+  Sydney: { temperature: 68, condition: 'Breezy', feelsLike: 67, humidity: 55 },
+  Nairobi: { temperature: 79, condition: 'Partly Cloudy', feelsLike: 80, humidity: 62 },
+};
+```
+
+- main.jsx
+```jsx
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App.jsx';
+import './styles.css';
+
+const container = document.getElementById('root');
+const root = createRoot(container);
+root.render(<App />);
+```
+
+- styles.css
+```css
+:root {
+  color: #0f172a;
+  background-color: #f8fafc;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
+}
+
+.header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.subhead { margin: 0; color: #475569; }
+
+.panel {
+  margin-top: 1.75rem;
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field { display: flex; flex-direction: column; gap: 0.35rem; }
+label { font-weight: 600; color: #1e293b; }
+
+select {
+  padding: 0.75rem 0.9rem;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  outline: none;
+  background: #f8fafc;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.weather-card {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #dbeafe, #eef2ff);
+  border: 1px solid #c7d2fe;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.card-bottom {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.label { margin: 0; font-size: 0.9rem; color: #475569; }
+.value { margin: 0.15rem 0 0; font-weight: 700; color: #0f172a; }
+.value.large { font-size: 1.6rem; }
+.value.huge { margin: 0; font-size: 3rem; line-height: 1; letter-spacing: -0.02em; }
+
+.temp-block { text-align: right; }
+
+@media (max-width: 520px) {
+  .temp-block { text-align: left; }
+  .value.huge { font-size: 2.5rem; }
+}
+```
+
+- index.html, package.json, vite.config.js, README.md included.
+
+**Run Instructions**
+1) `npm install`
+2) `npm run dev` and open the shown local URL (typically http://localhost:5173).
+Optional: `npm run build` then `npm run preview` to test the production build.
+
+Next idea if you want to extend: add hourly/weekly mock forecast and icons.
+
+Made changes.
